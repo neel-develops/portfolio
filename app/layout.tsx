@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Geist, Instrument_Serif } from "next/font/google";
 
 import "@/app/globals.css";
 import "@/app/site.css";
@@ -11,6 +12,9 @@ import { LenisProvider } from "@/components/lenis-provider";
 import { SiteShell } from "@/components/site/shell";
 import { JsonLd } from "@/components/json-ld";
 import { SITE, graph, personLd, websiteLd } from "@/lib/seo";
+
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -64,7 +68,7 @@ const boot = `try{if(sessionStorage.getItem("ns-seen"))document.documentElement.
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning className={`${serif.variable} ${sans.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>

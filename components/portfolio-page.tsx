@@ -6,11 +6,11 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { SplitText } from "@/components/split-text";
-import { KineticNeel } from "@/components/kinetic-neel";
 import { useContact } from "@/components/site/shell";
 import { IntroReveal } from "@/components/home/intro-reveal";
 import { SelectedWork } from "@/components/home/selected-work";
 import { XpDesktop } from "@/components/home/xp-desktop";
+import { Hero } from "@/components/home/hero";
 import { SkillsAssemble } from "@/components/home/skills-assemble";
 import { CraftRail } from "@/components/home/craft-rail";
 import { ExperienceLine } from "@/components/home/experience-line";
@@ -56,101 +56,7 @@ export function PortfolioPage() {
   return (
     <>
 
-        <section className="hero-section">
-          {/* Background Liquid Blobs */}
-          <div className="liquid-blob-1" />
-          <div className="liquid-blob-2" />
-
-          <div className="hero-header">
-            <div className="hero-content">
-              <motion.div
-                className="profile-card"
-                initial={{ opacity: 0.001 }}
-                animate={{ opacity: 1 }}
-                transition={{ type: "spring", bounce: 0.3, duration: 0.8, delay: 0.15 }}
-              >
-                <motion.div
-                  className="profile-stack"
-                  initial={{ opacity: 0.001, x: 150 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ type: "spring", bounce: 0.2, duration: 1 }}
-                >
-                  <div className="avatar-shell">
-                    <div className="avatar-cut avatar-cut-1">
-                      <div className="avatar-circle avatar-circle-1" />
-                    </div>
-                    <div className="avatar-cut avatar-cut-2">
-                      <div className="avatar-circle avatar-circle-2" />
-                    </div>
-                    <div className="avatar-cut avatar-cut-3">
-                      <div className="avatar-circle avatar-circle-3" />
-                    </div>
-                    <div className="avatar-main">
-                      <img
-                        src={portfolioData.hero.profileImage}
-                        alt={portfolioData.hero.name}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="profile-info">
-                    <div>
-                      <h3 className="profile-name">{portfolioData.hero.name}.</h3>
-                      <p className="profile-role">{portfolioData.hero.role}</p>
-                      <div className="profile-intelligence">
-                        i Build Intelligence<br />through Code.
-                      </div>
-                    </div>
-                    <div className="profile-action-row">
-                      <div className="availability-pill">
-                        <span className="availability-dot" />
-                        <span>{portfolioData.hero.badge}</span>
-                      </div>
-                      <a
-                        className="resume-pill-btn"
-                        href={portfolioData.contact.resume}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Resume ↓
-                      </a>
-                    </div>
-                  </div>
-                </motion.div>
-              </motion.div>
-
-              <div className="hero-copy">
-                <div className="hero-heading-block">
-                  <SplitText
-                    as="p"
-                    text={portfolioData.hero.headlineScript}
-                    className="script-heading"
-                  />
-                  <KineticNeel />
-                </div>
-
-                <div className="hero-meta-row">
-                  <SplitText
-                    as="p"
-                    text={portfolioData.hero.intro}
-                    className="hero-intro"
-                  />
-                  <motion.div
-                    className="hero-side-meta"
-                    initial={{ opacity: 0.001 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.8 }}
-                  >
-                    <p>{portfolioData.hero.experienceStat}</p>
-                    <p className="local-stat-red"><em><strong>{portfolioData.hero.localStat}</strong></em></p>
-                  </motion.div>
-                </div>
-
-                <p className="hero-summary">{portfolioData.hero.summary}</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <Hero />
 
         <IntroReveal />
 
