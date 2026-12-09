@@ -87,7 +87,6 @@ export function Hero() {
 
           <motion.p className="hx-hello" {...rise(0.08)}>hello, i am</motion.p>
           <div className="hx-name-wrap">
-            <span className="hx-aura" aria-hidden="true">Neel</span>
             <h1 className="hx-name" aria-label="Neel">
               {letters.map((l, i) => (
                 <motion.span
