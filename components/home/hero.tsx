@@ -100,7 +100,7 @@ export function Hero() {
 
           <motion.p className="hx-hello" {...rise(0.08)}>hello, i am</motion.p>
           <div className="hx-name-wrap">
-            <h1 className="hx-name" aria-label="Neel">
+            <h1 className="hx-name">
               {letters.map((l, i) => (
                 <motion.span
                   key={i}
@@ -115,6 +115,7 @@ export function Hero() {
                 </motion.span>
               ))}
               <motion.span className="hx-dot" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.6, type: "spring", bounce: 0.5 }}>.</motion.span>
+              <span className="sr-only"> Sonawane, AI developer and freelance full-stack builder in Pune, India</span>
             </h1>
           </div>
 

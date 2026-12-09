@@ -83,7 +83,7 @@ export function ContactBlock({ standalone = false }: { standalone?: boolean }) {
       <div className="cb-head">
         <div>
           <p className="script-heading">say hello</p>
-          {standalone ? <h1 className="cb-h">Let&apos;s build<br />the thing.</h1> : <h2 className="cb-h">Let&apos;s build<br />the thing.</h2>}
+          {standalone ? <h1 className="cb-h">Let&apos;s build{" "}<br />the thing.</h1> : <h2 className="cb-h">Let&apos;s build{" "}<br />the thing.</h2>}
         </div>
         <div className="cb-status">
           <p><i className="cb-live" /> {portfolioData.hero.badge}</p>

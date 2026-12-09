@@ -40,7 +40,7 @@ function Hero() {
     <section className="abx-hero">
       <p className="script-heading">about me</p>
       <h1 className="abx-h1">
-        {words("I'm Neel", 0)}<Inline src={d.hero.profileImage} alt="Neel Sonawane" />{" "}
+        {words("I'm Neel,", 0)}<Inline src={d.hero.profileImage} alt="Neel Sonawane" />{" "}
         {words("an AI developer from Pune who turns rough ideas", 0.1)}<Inline src={bySlug("leadpilot").visual ?? bySlug("leadpilot").mock.tilt} alt="" wide />{" "}
         {words("into products people actually open twice.", 0.45)}
       </h1>
