@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { portfolioData as d } from "@/data/portfolio";
 import { projects } from "@/data/projects";
@@ -16,6 +17,16 @@ const rise = (delay: number) => ({
 /** Profile card: tilts toward the pointer, sticker on the corner. */
 function ProfileCard() {
   const now = d.experience[0];
+  const [copied, setCopied] = useState(false);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(d.contact.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${d.contact.email}`;
+    }
+  };
   const mx = useMotionValue(0), my = useMotionValue(0);
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), { stiffness: 150, damping: 18 });
   const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), { stiffness: 150, damping: 18 });
@@ -61,7 +72,9 @@ function ProfileCard() {
 
         <div className="hx-card-actions">
           <a className="hx-btn hx-btn-dark" href={d.contact.resume} target="_blank" rel="noopener noreferrer">Résumé <span>↓</span></a>
-          <Link className="hx-btn" href="/contact">Hire me <span>→</span></Link>
+          <button type="button" className="hx-btn" onClick={copyEmail} aria-live="polite" title={d.contact.email}>
+            {copied ? <>Email copied <span>✓</span></> : <>Copy email <span>⧉</span></>}
+          </button>
         </div>
 
         <span className="hx-sticker" aria-hidden="true">AI + full-stack ✦</span>

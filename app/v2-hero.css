@@ -111,3 +111,4 @@
 
 @media (max-width: 560px) { .hx-line { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { .hx-l { animation: none; } }
+.hx-card-actions button.hx-btn { cursor: pointer; }
