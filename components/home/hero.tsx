@@ -51,7 +51,7 @@ function ProfileCard() {
 
         <h2 className="hx-card-name">{d.hero.name}<span>.</span></h2>
         <p className="hx-card-role">AI Developer · Agentic AI · Full-stack</p>
-        <p className="hx-card-tag">i build intelligence <em>through code.</em></p>
+        <p className="hx-card-tag">Agents, automation &amp; <em>the apps around them.</em></p>
 
         <dl className="hx-card-rows">
           <div><dt>Now</dt><dd>{now.role} · {now.company.split(" ·")[0].replace(" Pvt. Ltd.", "")}</dd></div>
@@ -86,28 +86,33 @@ export function Hero() {
           </motion.p>
 
           <motion.p className="hx-hello" {...rise(0.08)}>hello, i am</motion.p>
-          <h1 className="hx-name" aria-label="Neel">
-            {letters.map((l, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: "60%", rotate: -6 }}
-                animate={{ opacity: 1, y: 0, rotate: 0 }}
-                transition={{ type: "spring", bounce: 0.35, duration: 0.9, delay: 0.12 + i * 0.06 }}
-                whileHover={{ y: -8, rotate: i % 2 ? 4 : -4, transition: { type: "spring", bounce: 0.5, duration: 0.4 } }}
-              >
-                {l}
-              </motion.span>
-            ))}
-            <motion.span className="hx-dot" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.5, type: "spring", bounce: 0.5 }}>.</motion.span>
-          </h1>
+          <div className="hx-name-wrap">
+            <span className="hx-aura" aria-hidden="true">Neel</span>
+            <h1 className="hx-name" aria-label="Neel">
+              {letters.map((l, i) => (
+                <motion.span
+                  key={i}
+                  className="hx-l"
+                  style={{ ["--i" as string]: i }}
+                  initial={{ opacity: 0, y: "40%", filter: "blur(22px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 1.1, ease, delay: 0.12 + i * 0.09 }}
+                  whileHover={{ y: -8, filter: "blur(1.5px)", transition: { type: "spring", bounce: 0.5, duration: 0.4 } }}
+                >
+                  {l}
+                </motion.span>
+              ))}
+              <motion.span className="hx-dot" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.6, type: "spring", bounce: 0.5 }}>.</motion.span>
+            </h1>
+          </div>
 
           <motion.p className="hx-line" {...rise(0.3)}>
-            I build <em>intelligence</em> — agents, automation and the interfaces people actually use.
+            I build intelligence <em>through code.</em>
           </motion.p>
 
           <motion.div className="hx-ctas" {...rise(0.42)}>
-            <Link href="/work" className="hx-btn hx-btn-dark hx-btn-lg">See my work <span>↗</span></Link>
-            <Link href="/contact" className="hx-btn hx-btn-lg">Start a project</Link>
+            <Link href="/contact" className="hx-btn hx-btn-dark hx-btn-lg hx-btn-glow">Hire me as a freelancer <span>→</span></Link>
+            <Link href="/work" className="hx-btn hx-btn-lg">See my work <span>↗</span></Link>
           </motion.div>
 
           <motion.ul className="hx-stats" {...rise(0.52)}>
