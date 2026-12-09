@@ -48,7 +48,7 @@ function Hero() {
       <div className="abx-hero-foot">
         <dl className="abx-spec">
           <div><dt>Currently</dt><dd>{now.role}, {now.company.split(" ·")[0]}</dd></div>
-          <div><dt>Studying</dt><dd>B.Tech CSE (AI &amp; Data Science), MIT-WPU</dd></div>
+          <div><dt>Studying</dt><dd>Third-year Integrated B.Tech, AI &amp; Data Science, MIT-WPU</dd></div>
           <div><dt>Taking on</dt><dd>Freelance AI and full-stack builds</dd></div>
         </dl>
         <div className="abx-hero-btns">
@@ -202,7 +202,7 @@ function Dossier() {
       <div className="abx-files">
         <div className="abx-file">
           <span className="ns-mono">Education</span>
-          <b>B.Tech, Computer Science (AI &amp; Data Science)</b>
+          <b>Integrated B.Tech, AI &amp; Data Science · third year</b>
           <p>Dr. Vishwanath Karad MIT World Peace University, Pune</p>
         </div>
         <div className="abx-file">

@@ -11,7 +11,7 @@ import { portfolioData as d } from "@/data/portfolio";
    Hotspot positions are percentages of /brand/handheld.webp (700×1005). */
 
 const KEYS = [
-  { id: "x", label: "X", href: "https://x.com/neel-develops", x: 33.9, y: 23.6 },
+  { id: "x", label: "X", href: "https://x.com/neel_develops", x: 33.9, y: 23.6 },
   { id: "in", label: "LinkedIn", href: d.contact.linkedin, x: 66.4, y: 23.6 },
   { id: "gh", label: "GitHub", href: d.contact.github, x: 33.9, y: 42.1 },
   { id: "mail", label: "Email", href: `mailto:${d.contact.email}`, x: 66.4, y: 42.1 }

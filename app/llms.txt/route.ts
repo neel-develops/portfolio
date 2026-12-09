@@ -14,7 +14,7 @@ export function GET() {
   lines.push("## Key facts");
   lines.push("- Role: AI developer and full-stack builder");
   lines.push("- Current position: AI & Digital Transformation team, VSQC Pvt. Ltd. (Aug 2026 – present)");
-  lines.push("- Education: B.Tech CSE (AI & Data Science), Dr. Vishwanath Karad MIT World Peace University, Pune");
+  lines.push("- Education: Integrated B.Tech in AI & Data Science (third year), Dr. Vishwanath Karad MIT World Peace University, Pune");
   lines.push("- Location: Pune, Maharashtra, India");
   lines.push("- Availability: open to freelance AI and full-stack projects");
   lines.push(`- Contact: ${d.contact.email}`);

@@ -16,7 +16,7 @@ export const SITE = {
   shortDescription: "AI developer and full-stack builder in Pune, India. AI agents, LLM apps, dashboards and automation.",
   locale: "en_IN",
   email: d.contact.email,
-  sameAs: [d.contact.github, d.contact.linkedin, "https://x.com/neel-develops"],
+  sameAs: [d.contact.github, d.contact.linkedin, "https://x.com/neel_develops"],
   ogImage: "/og-image.png"
 } as const;
 

@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SITE, breadcrumbLd, faqLd, graph } from "@/lib/seo";
 
 const description =
-  "About Neel Sonawane: AI developer in Pune at VSQC Pvt. Ltd., B.Tech CSE (AI & Data Science) at MIT-WPU. Experience, hackathons, certifications and FAQ.";
+  "About Neel Sonawane: AI developer in Pune at VSQC Pvt. Ltd., third-year Integrated B.Tech in AI & Data Science at MIT-WPU. Experience, hackathons, certifications and FAQ.";
 
 export const metadata: Metadata = {
   title: "About — AI developer in Pune",
