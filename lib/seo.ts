@@ -35,25 +35,28 @@ export const KNOWS_ABOUT = [
 export const faqItems = () => [
   { q: "Who is Neel Sonawane?", a: d.about[0] },
   {
-    q: "What does Neel Sonawane do?",
-    a: "He is an AI developer and full-stack builder in Pune, India. He works with the AI & Digital Transformation team at VSQC Pvt. Ltd. and builds AI agents, LLM apps, dashboards, automation tools and client websites."
-  },
-  { q: "What kind of work do you take on?", a: "AI-powered web apps, automation tools, dashboards and client websites, from a first prototype to a deployed product." },
-  {
-    q: "Which technologies do you work with?",
-    a: "Python, TypeScript, React and Next.js on the front, FastAPI and Node on the back, Postgres and Firebase for data, and Groq, Gemini and Claude for AI."
+    q: "Where does Neel work right now?",
+    a: "With the AI & Digital Transformation team at VSQC Pvt. Ltd. in Pune, since August 2026. Before that he was an AI intern there, and he takes on freelance AI and full-stack projects alongside."
   },
   {
-    q: "What have you built?",
-    a: `${projects.length} projects so far, including MediTwin, LeadPilot, Ledger, RailSync, PRUDENCE AI and two freelance builds. Every one has its own page under Work.`
+    q: "Can you add an AI feature to a product I already have?",
+    a: "Yes. Most work starts this way: a chatbot over your docs, a voice agent, smart search, document extraction or an internal copilot, added to your existing app and data rather than rebuilt from scratch."
   },
   {
-    q: "What experience do you have?",
-    a: d.experience.slice(0, 3).map((e) => `${e.role} at ${e.company.split(" ·")[0]} (${e.period})`).join("; ") + "."
+    q: "What does a project with you look like?",
+    a: "A short call to understand the problem, a clickable prototype within days, then production code with auth, data and deployment. After launch I stay around for fixes and small features."
   },
   {
-    q: "Are you available for freelance work?",
-    a: `Yes. I work with the AI & Digital Transformation team at VSQC Pvt. Ltd., and take on freelance AI and full-stack projects alongside. The fastest way to reach me is ${d.contact.email}.`
+    q: "Which stack do you reach for first?",
+    a: "Next.js and TypeScript for the product, FastAPI or Node for the backend, Postgres or Firebase for data, and Groq, Gemini or Claude for the AI layer. The project decides in the end."
+  },
+  {
+    q: "Which project should I look at first?",
+    a: `LeadPilot (voice agent that calls merchants), MediTwin (hospital resource planning) and Ledger (personal finance). There are ${projects.length} in total, each with its own case study under Work.`
+  },
+  {
+    q: "How do I start a freelance project with you?",
+    a: `Write a one-line brief on the contact page, or email ${d.contact.email}. You will get a reply with questions and a rough plan.`
   }
 ];
 

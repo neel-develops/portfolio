@@ -10,7 +10,7 @@ import { KineticNeel } from "@/components/kinetic-neel";
 import { useContact } from "@/components/site/shell";
 import { IntroReveal } from "@/components/home/intro-reveal";
 import { SelectedWork } from "@/components/home/selected-work";
-import { MacDesktop } from "@/components/home/mac-desktop";
+import { XpDesktop } from "@/components/home/xp-desktop";
 import { SkillsAssemble } from "@/components/home/skills-assemble";
 import { CraftRail } from "@/components/home/craft-rail";
 import { ExperienceLine } from "@/components/home/experience-line";
@@ -203,7 +203,7 @@ export function PortfolioPage() {
           </div>
         </section>
 
-        <MacDesktop />
+        <XpDesktop />
 
         <SkillsAssemble />
 
@@ -272,15 +272,6 @@ export function PortfolioPage() {
             </div>
           </div>
 
-          <section className="terminal-section dark-surface">
-            <div className="section-title-center">
-              <SplitText as="p" text="interactive sandbox" className="script-heading on-dark" />
-              <SplitText as="h3" text="Agent Console" className="section-mega on-dark" style={{ fontSize: "80px", lineHeight: "80px" }} />
-            </div>
-            <div className="terminal-container">
-              <TerminalSandbox />
-            </div>
-          </section>
 
           <div className="marquee-row">
             <div className="marquee-track">
@@ -419,165 +410,6 @@ export function PortfolioPage() {
   );
 }
 
-function TerminalSandbox() {
-  const [history, setHistory] = useState<string[]>([
-    "Welcome to Neel's Agentic AI Terminal [Version 2.0.1]",
-    "Type 'help' to view available commands, or click the buttons below.",
-    ""
-  ]);
-  const [input, setInput] = useState("");
-  const terminalEndRef = useRef<HTMLDivElement | null>(null);
-
-  const commands = {
-    help: [
-      "Available commands:",
-      "  about        - Learn more about Neel Sonawane",
-      "  skills       - Print core technical skill graph",
-      "  agent        - Trigger a live autonomous AI Agent simulation",
-      "  contact      - Get contact coordinates",
-      "  clear        - Clear the terminal console"
-    ],
-    about: [
-      "Name: Neel Sonawane",
-      "Now: AI & Digital Transformation team @ VSQC Pvt. Ltd.",
-      "Role: AI Developer & Agentic Systems Explorer",
-      "Mission: Building intelligence across agents, automation, and full-stack software.",
-      "Base: Pune, India"
-    ],
-    skills: [
-      "Technical Skill Index:",
-      "  Python         [██████████████████] 95%",
-      "  AI Agents      [████████████████] 88%",
-      "  Generative AI  [█████████████████] 92%",
-      "  TypeScript/JS  [███████████████] 85%",
-      "  React/Next.js  [███████████████] 85%",
-      "  PostgreSQL     [██████████████] 80%",
-      "  n8n Automation [██████████████████] 95%"
-    ],
-    contact: [
-      "Coordinates:",
-      "  Email:    neel.ai.dev@gmail.com",
-      "  GitHub:   github.com/neel-develops",
-      "  LinkedIn: linkedin.com/in/neel-dev"
-    ],
-    agent: [
-      "🤖 Launching autonomous subagent conversation...",
-      "⚙️ Task: 'Analyze portfolio performance and optimize loading time'",
-      "🔍 [Agent] Executing tool: list_dir(DirectoryPath: './public')...",
-      "📊 [System] Found assets: 'travel-license.jpg', 'india-intern-ai.jpg'",
-      "🧠 [Agent] Thought: Image assets are high-resolution. Proposing WebP transition plan.",
-      "✏️ [Agent] Executing tool: write_file(TargetFile: './implementation_plan.md')...",
-      "✅ [System] File updated successfully.",
-      "🎉 [Agent] Status: Task accomplished! Optimized images loaded in under 400ms."
-    ]
-  };
-
-  const handleCommand = (cmdStr: string) => {
-    const trimmed = cmdStr.trim().toLowerCase();
-    let response: string[] = [];
-
-    if (trimmed === "") {
-      setHistory(prev => [...prev, "neel@agent-sandbox:~$"]);
-      return;
-    }
-
-    if (trimmed === "clear") {
-      setHistory([]);
-      setInput("");
-      return;
-    }
-
-    if (trimmed in commands) {
-      response = commands[trimmed as keyof typeof commands];
-    } else {
-      response = [
-        `Command not found: '${trimmed}'.`,
-        "Type 'help' to see list of valid commands."
-      ];
-    }
-
-    setHistory(prev => [
-      ...prev,
-      `neel@agent-sandbox:~$ ${cmdStr}`,
-      ...response,
-      ""
-    ]);
-    setInput("");
-  };
-
-  const didMountRef = useRef(false);
-  useEffect(() => {
-    // Skip the initial mount so the page doesn't auto-scroll to the terminal on load
-    if (!didMountRef.current) {
-      didMountRef.current = true;
-      return;
-    }
-    // Scroll only inside the terminal body, never the whole page
-    const body = terminalEndRef.current?.parentElement;
-    if (body) {
-      body.scrollTop = body.scrollHeight;
-    }
-  }, [history]);
-
-  return (
-    <div className="terminal-box">
-      <div className="terminal-bar">
-        <div className="terminal-dots">
-          <span className="dot dot-r" />
-          <span className="dot dot-y" />
-          <span className="dot dot-g" />
-        </div>
-        <div className="terminal-title">neel@agent-sandbox:~</div>
-      </div>
-      <div className="terminal-body">
-        {history.map((line, i) => (
-          <div key={i} className="terminal-line">
-            {line.startsWith("neel@agent-sandbox:~$") ? (
-              <span>
-                <span className="terminal-prompt-prefix">neel@agent-sandbox:~$</span>
-                {line.substring(21)}
-              </span>
-            ) : line.includes("[Agent]") ? (
-              <span className="terminal-line-agent">{line}</span>
-            ) : line.includes("[System]") ? (
-              <span className="terminal-line-system">{line}</span>
-            ) : (
-              line
-            )}
-          </div>
-        ))}
-        <div className="terminal-input-line">
-          <span className="terminal-prompt-prefix">neel@agent-sandbox:~$</span>
-          <input
-            type="text"
-            className="terminal-input"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                handleCommand(input);
-              }
-            }}
-            aria-label="Terminal Input"
-          />
-        </div>
-        <div ref={terminalEndRef} />
-      </div>
-      <div className="terminal-quick-btns">
-        <span className="quick-btn-label">Quick Run:</span>
-        {Object.keys(commands).map((cmd) => (
-          <button
-            key={cmd}
-            className="quick-btn"
-            onClick={() => handleCommand(cmd)}
-          >
-            {cmd}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function CountUp({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
   const [count, setCount] = useState(0);
@@ -793,7 +625,7 @@ function DeveloperOS() {
         </div>
         <div className="dev-os-card-hover-insight">
           <div className="insight-badge">Insight</div>
-          <p className="insight-text">Friday OS is shipped. Now training and explaining defect-detection models for Vision QC.</p>
+          <p className="insight-text">Now training and explaining defect-detection models for Vision QC.</p>
         </div>
       </motion.div>
 

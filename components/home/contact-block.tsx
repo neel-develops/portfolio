@@ -1,155 +1,151 @@
 "use client";
 
-import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
-import { useContact, useEmailForm, useLocalTime } from "@/components/site/shell";
+import { useEmailForm, useLocalTime } from "@/components/site/shell";
+import { IdCard } from "@/components/site/id-card";
+import { GamePod } from "@/components/home/game-pod";
 
-type Key = { k: string; label: string; act: () => void };
+/* =====================================================================
+   Contact studio: write the brief as one sentence (chips + inline
+   fields), see it compose live, send it. Business card on the side.
+   ===================================================================== */
 
+const KINDS = ["an AI agent", "an LLM app", "a dashboard", "an automation", "a website", "something new"];
+const WHEN = ["as soon as possible", "within a month", "this quarter", "whenever it's right"];
+const BUDGET = ["under ₹25k", "₹25k – 75k", "₹75k – 2L", "₹2L+", "let's talk"];
 
-/** Friday OS pod: chrome Y2K keypad. Each key (or its letter on the keyboard) opens a link. */
-function Keypad() {
-  const router = useRouter();
-  const contact = useContact();
-  const c = portfolioData.contact;
-  const [pressed, setPressed] = useState<string | null>(null);
-  const [screen, setScreen] = useState<string>("");
-  const ref = useRef<HTMLDivElement>(null);
-  const visible = useRef(false);
-
-  const ext = (url: string) => () => window.open(url, "_blank", "noopener,noreferrer");
-  const KEYS: Key[] = [
-    { k: "L", label: "LinkedIn", act: ext(c.linkedin) },
-    { k: "G", label: "GitHub", act: ext(c.github) },
-    { k: "X", label: "X", act: ext("https://x.com/neel-develops") },
-    { k: "E", label: "Email", act: () => { window.location.href = `mailto:${c.email}`; } },
-    { k: "W", label: "Work", act: () => router.push("/work") },
-    { k: "R", label: "Résumé", act: ext(c.resume) },
-    { k: "A", label: "About", act: () => router.push("/about") },
-    { k: "H", label: "Home", act: () => router.push("/") },
-    { k: "M", label: "Message", act: () => contact.open() }
-  ];
-
-  const press = (key: Key) => {
-    setPressed(key.k);
-    setScreen(`OPENING ${key.label.toUpperCase()}`);
-    setTimeout(() => setPressed(null), 180);
-    setTimeout(() => { key.act(); setScreen(""); }, 420);
-  };
-
+/** inline select that cycles through options on click and opens a small list */
+function Pick({ value, options, onChange, label }: { value: string; options: string[]; onChange: (v: string) => void; label: string }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting), { threshold: 0.4 });
-    io.observe(el);
-    const onKey = (e: KeyboardEvent) => {
-      if (!visible.current || e.metaKey || e.ctrlKey || e.altKey) return;
-      const t = e.target as HTMLElement;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-      const key = KEYS.find((k) => k.k === e.key.toUpperCase());
-      if (key) press(key);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => { io.disconnect(); window.removeEventListener("keydown", onKey); };
-  });
-
-  // key centres measured on /friday-pod.webp (percent of the image), row by row in KEYS order
-  const COLS = [26, 50.5, 76];
-  const ROWS = [42.5, 57.2, 72.8];
-
+    if (!open) return;
+    const off = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    window.addEventListener("mousedown", off);
+    return () => window.removeEventListener("mousedown", off);
+  }, [open]);
   return (
-    <div className="pod" ref={ref}>
-      <Image src="/friday-pod.webp" alt="Friday OS, a chrome Y2K pod with nine keys" width={986} height={1569} className="pod-img" sizes="(max-width: 1000px) 80vw, 300px" />
-      {screen && (
-        <div className="pod-screen" aria-live="polite">
-          <p className="dim">FRIDAY OS 2.6 - NEEL</p>
-          <p>&gt; {screen}</p>
-          <p>&gt; HOLD ON<i className="kp-caret">_</i></p>
-        </div>
-      )}
-      {KEYS.map((key, i) => (
-        <button
-          key={key.k}
-          className={`pod-key ${pressed === key.k ? "down" : ""}`}
-          style={{ left: `${COLS[i % 3]}%`, top: `${ROWS[Math.floor(i / 3)]}%` }}
-          onClick={() => press(key)}
-          aria-label={`${key.label} (press ${key.k})`}
-          title={`${key.label} · ${key.k}`}
-        />
-      ))}
-    </div>
+    <span className="cb-pick" ref={ref}>
+      <button type="button" className="cb-pick-btn" onClick={() => setOpen((o) => !o)} aria-haspopup="listbox" aria-expanded={open} aria-label={`${label}: ${value}`}>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span key={value} initial={{ y: "60%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: "-60%", opacity: 0 }} transition={{ duration: 0.22 }}>{value}</motion.span>
+        </AnimatePresence>
+        <i aria-hidden="true">▾</i>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.span className="cb-pick-list" role="listbox" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.16 }}>
+            {options.map((o) => (
+              <button type="button" key={o} role="option" aria-selected={o === value} className={o === value ? "on" : ""} onClick={() => { onChange(o); setOpen(false); }}>{o}</button>
+            ))}
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </span>
+  );
+}
+
+/** inline text field that grows with its content */
+function Blank({ name, value, onChange, placeholder, type = "text", required }: { name: string; value: string; onChange: (v: string) => void; placeholder: string; type?: string; required?: boolean }) {
+  return (
+    <span className="cb-blank" data-v={value || placeholder}>
+      <input size={1} name={name} type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} required={required} aria-label={placeholder} autoComplete={name === "email" ? "email" : name === "name" ? "name" : "off"} />
+    </span>
   );
 }
 
 export function ContactBlock({ standalone = false }: { standalone?: boolean }) {
   const c = portfolioData.contact;
   const time = useLocalTime();
+  const [name, setName] = useState("");
+  const [org, setOrg] = useState("");
+  const [kind, setKind] = useState(KINDS[0]);
+  const [goal, setGoal] = useState("");
+  const [when, setWhen] = useState(WHEN[1]);
+  const [budget, setBudget] = useState(BUDGET[4]);
+  const [email, setEmail] = useState("");
   const [copied, setCopied] = useState(false);
-  const { state, submit } = useEmailForm();
+  const { state, submit } = useEmailForm(() => { setGoal(""); });
+
+  const message = `Hi Neel, I'm ${name || "…"}${org ? ` from ${org}` : ""}. I need ${kind}${goal ? ` that ${goal}` : ""}, ${when}. Budget: ${budget}. Reach me at ${email || "…"}.`;
+  const filled = [name, goal, email].filter(Boolean).length;
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(c.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = `mailto:${c.email}`;
-    }
+    try { await navigator.clipboard.writeText(c.email); setCopied(true); setTimeout(() => setCopied(false), 1600); }
+    catch { window.location.href = `mailto:${c.email}`; }
   };
 
+
   return (
-    <section className={`ns-contact ${standalone ? "standalone" : ""}`} id="contact">
-      <div className="ns-contact-marquee" aria-hidden={!standalone}>
-        <div className="ns-contact-track">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <span key={i}>Say hi<i>✱</i></span>
-          ))}
+    <section className={`cb ${standalone ? "standalone" : ""}`} id="contact">
+      <div className="cb-head">
+        <div>
+          <p className="script-heading">say hello</p>
+          {standalone ? <h1 className="cb-h">Let&apos;s build<br />the thing.</h1> : <h2 className="cb-h">Let&apos;s build<br />the thing.</h2>}
+        </div>
+        <div className="cb-status">
+          <p><i className="cb-live" /> {portfolioData.hero.badge}</p>
+          <p className="cb-dim">Pune, India · {time} IST</p>
+          <p className="cb-dim">Inbox checked every day</p>
         </div>
       </div>
-      {standalone && <h1 className="sr-only">Contact</h1>}
-      <p className="ns-contact-lead">
-        Have a freelance project in mind, or just want to talk AI? Drop a note, press a key on Friday OS, or copy my email.
-      </p>
 
-      <div className="ns-bento">
-        <div className="ns-bento-col">
-          <div className="ns-card ns-card-dark ns-card-tall">
-            <span className="ns-mono"><i className="ns-dot" /> Open to freelance projects</span>
-            <p className="ns-card-big">Got an idea?<br />Let&apos;s make it real.</p>
+      <div className="cb-grid">
+        <form className="cb-brief" onSubmit={submit}>
+          <div className="cb-brief-top">
+            <span className="ns-mono">Project brief</span>
+            <span className="ns-mono cb-progress"><b style={{ width: `${(filled / 3) * 100}%` }} />{filled}/3 blanks</span>
           </div>
-          <button className="ns-card ns-card-email" onClick={copy}>
-            <span className="ns-mono">Email</span>
-            <b>{c.email}</b>
-            <span className="ns-card-hint">{copied ? "Copied ✓" : "Tap to copy. Replies usually land within a day."}</span>
-          </button>
-        </div>
 
-        <div className="ns-card ns-card-keys">
-          <span className="ns-mono">Elsewhere</span>
-          <Keypad />
-        </div>
+          <p className="cb-sentence">
+            Hi Neel, I&apos;m <Blank name="name" value={name} onChange={setName} placeholder="your name" required />
+            {" "}from <Blank name="org" value={org} onChange={setOrg} placeholder="company (optional)" />.
+            {" "}I need <Pick label="Project type" value={kind} options={KINDS} onChange={setKind} />
+            {" "}that <Blank name="goal" value={goal} onChange={setGoal} placeholder="does what, for whom" required />,
+            {" "}<Pick label="Timeline" value={when} options={WHEN} onChange={setWhen} />.
+            {" "}Budget is <Pick label="Budget" value={budget} options={BUDGET} onChange={setBudget} />.
+            {" "}Reach me at <Blank name="email" type="email" value={email} onChange={setEmail} placeholder="you@email.com" required />.
+          </p>
 
-        <div className="ns-bento-col">
-          <form className="ns-card ns-card-form" onSubmit={submit}>
-            <span className="ns-mono">Message</span>
-            <p className="ns-form-title">Drop a message</p>
-            <label><span className="ns-mono">Name</span><input name="name" required autoComplete="name" /></label>
-            <label><span className="ns-mono">Email</span><input name="email" type="email" required autoComplete="email" /></label>
-            <input type="hidden" name="subject" value="Portfolio contact" />
-            <label><span className="ns-mono">What&apos;s on your mind?</span><textarea name="message" rows={3} required /></label>
-            <button className="ns-send" disabled={state === "sending"}>
-              {state === "sending" ? "Sending…" : "Send message"} <i>→</i>
+          <input type="hidden" name="subject" value={`Project brief: ${kind}${org ? ` · ${org}` : ""}`} />
+          <input type="hidden" name="message" value={message} />
+
+          <div className="cb-send-row">
+            <button className="cb-send" disabled={state === "sending"}>
+              <span>{state === "sending" ? "Sending…" : state === "success" ? "Brief sent ✓" : "Send the brief"}</span>
+              <i aria-hidden="true">→</i>
             </button>
-            {state === "success" && <p className="ns-form-ok">Sent. I&apos;ll get back to you soon.</p>}
-            {state === "error" && <p className="ns-form-err">Couldn&apos;t send. Please email me directly.</p>}
-          </form>
-          <div className="ns-card ns-card-dark">
-            <span className="ns-mono">Based in</span>
-            <p className="ns-card-big">Pune, India</p>
-            <span className="ns-card-time">{time}</span>
+            <p className="cb-note" aria-live="polite">
+              {state === "success" ? "Got it. I'll reply with next steps." : state === "error" ? `That didn't go through. Email ${c.email} instead.` : "Lands in my inbox exactly as written above."}
+            </p>
           </div>
+        </form>
+
+        <aside className="cb-side">
+          <div className="cb-card">
+            <IdCard />
+            <p className="ns-mono cb-card-hint">Tap the card · LinkedIn QR on the back</p>
+          </div>
+
+          <button className="cb-mail" onClick={copy}>
+            <span className="ns-mono">{copied ? "Copied to clipboard" : "Prefer email? Click to copy"}</span>
+            <b>{c.email}</b>
+          </button>
+
+          <ul className="cb-links">
+            <li>
+              <a href={c.resume} target="_blank" rel="noopener noreferrer">
+                <span>Résumé</span><em>PDF</em><i aria-hidden="true">↗</i>
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <div className="cb-pod">
+          <span className="ns-mono">Elsewhere</span>
+          <GamePod />
         </div>
       </div>
     </section>

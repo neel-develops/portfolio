@@ -266,7 +266,7 @@ html[data-seen="1"] .ns-loader { display: none; }
 .ns-send:disabled { opacity: .6; }
 .ns-form-ok { color: #15803d; font-size: 13px; margin: 6px 0 0; } .ns-form-err { color: var(--accent); font-size: 13px; margin: 6px 0 0; }
 
-/* Friday OS — liquid-chrome Y2K pod (image) with live hotspots */
+/* chrome pod (unused) */
 .pod { position: relative; align-self: center; margin: auto 0; width: min(100%, 300px); user-select: none; -webkit-user-select: none; }
 .pod-img { display: block; width: 100%; height: auto; filter: drop-shadow(0 26px 34px rgba(20,24,40,.28)); pointer-events: none; }
 .pod-key { position: absolute; width: 23%; height: 12.6%; transform: translate(-50%, -50%); border: 0; padding: 0; border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%; background: transparent; cursor: pointer; transition: transform .12s var(--ease-out), backdrop-filter .15s, box-shadow .15s; -webkit-tap-highlight-color: transparent; }

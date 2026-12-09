@@ -9,6 +9,7 @@ import emailjs from "@emailjs/browser";
 import { SplitText } from "@/components/split-text";
 import { lockScroll } from "@/components/lenis-provider";
 import { portfolioData } from "@/data/portfolio";
+import { CommandMenu, useMenuShortcuts } from "@/components/site/command-menu";
 
 const EMAILJS_PUBLIC_KEY = "0_skvr2XAjtCQ-v8X";
 const EMAILJS_SERVICE_ID = "service_ag7cvgm";
@@ -221,80 +222,10 @@ const LINKS = [
   { href: "/contact", label: "Contact" }
 ];
 
-function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const path = usePathname();
-  const time = useLocalTime();
-  const c = portfolioData.contact;
-
-  useEffect(() => {
-    if (!open) return;
-    lockScroll(true);
-    const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", key);
-    return () => {
-      lockScroll(false);
-      window.removeEventListener("keydown", key);
-    };
-  }, [open, onClose]);
-
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="ns-menu"
-          initial={{ clipPath: "inset(0 0 100% 0 round 24px)" }}
-          animate={{ clipPath: "inset(0 0 0% 0 round 24px)" }}
-          exit={{ clipPath: "inset(0 0 100% 0 round 24px)" }}
-          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site menu"
-        >
-          <div className="ns-menu-top">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/ns-logo-sm.webp" alt="NS" className="ns-menu-logo" width={74} height={48} />
-            <button className="ns-menu-close" onClick={onClose}>Close ✕</button>
-          </div>
-          <nav className="ns-menu-links">
-            {LINKS.map((l, i) => {
-              const on = l.href === "/" ? path === "/" : path.startsWith(l.href);
-              return (
-                <motion.div
-                  key={l.href}
-                  initial={{ y: "110%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.18 + i * 0.06 }}
-                  className="ns-menu-row"
-                >
-                  <span className="ns-mono ns-menu-no">0{i + 1}</span>
-                  <Link href={l.href} onClick={onClose} className={on ? "on" : ""}>
-                    {l.label}
-                    {on && <i className="ns-menu-dot" />}
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </nav>
-          <div className="ns-menu-foot">
-            <div>
-              <span className="ns-mono">Say hello</span>
-              <a href={`mailto:${c.email}`}>{c.email}</a>
-            </div>
-            <div className="ns-menu-socials">
-              <a href={c.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href={c.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href={c.resume} target="_blank" rel="noopener noreferrer">Résumé</a>
-            </div>
-            <span className="ns-mono">{time} · Pune, India</span>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
 function SiteNav({ onConnect, onMenu }: { onConnect: () => void; onMenu: () => void }) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [mac, setMac] = useState(false);
+  useEffect(() => { setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)); }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
@@ -321,6 +252,7 @@ function SiteNav({ onConnect, onMenu }: { onConnect: () => void; onMenu: () => v
         <button className="ns-menu-pill" onClick={onMenu} aria-label="Open menu">
           <span className="ns-menu-grid" aria-hidden="true"><i /><i /><i /><i /></span>
           Menu
+          <kbd className="ns-menu-kbd">{mac ? "⌘K" : "Ctrl K"}</kbd>
         </button>
         <button
           className="theme-toggle-btn"
@@ -536,6 +468,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const openContact = useCallback(() => setContactOpen(true), []);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const openMenu = useCallback(() => setMenuOpen(true), []);
+  useMenuShortcuts(openMenu);
   const path = usePathname();
 
   // new route → start at the top
@@ -549,12 +483,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <Cursor />
       <main className="portfolio-shell">
         <div className="reference-root">
-          <SiteNav onConnect={openContact} onMenu={() => setMenuOpen(true)} />
+          <SiteNav onConnect={openContact} onMenu={openMenu} />
           {children}
           <SiteFooter onConnect={openContact} />
         </div>
       </main>
-      <MenuOverlay open={menuOpen} onClose={closeMenu} />
+      <CommandMenu open={menuOpen} onClose={closeMenu} />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </ContactCtx.Provider>
   );

@@ -1,0 +1,45 @@
+/* ---------------------------------------------------------------- hero, scaled up (desktop / laptop) */
+@media (min-width: 1200px) {
+  /* hero breaks out of the 1200px page column */
+  .hero-section { width: 100vw; margin-left: calc(50% - 50vw); }
+  .hero-header { min-height: calc(100vh - 73px); padding: 90px 0 70px; }
+  .hero-content { max-width: 1500px; gap: 80px; padding: 0 56px; }
+
+  .profile-card { width: 560px !important; max-width: 560px !important; padding: 40px 42px !important; border-radius: 28px !important; flex: none; }
+  .profile-stack { gap: 30px; }
+  .avatar-cut { height: 132px; }
+  .avatar-cut-1 { width: 15px; }
+  .avatar-cut-2 { width: 30px; }
+  .avatar-cut-3 { width: 45px; }
+  .avatar-circle { width: 132px; height: 132px; border-radius: 66px; }
+  .avatar-main { width: 132px; height: 132px; border-radius: 66px; }
+  .profile-info { gap: 18px; }
+  .profile-name { font-size: 32px !important; line-height: 1.12 !important; }
+  .profile-role { font-size: 16px !important; line-height: 1.4 !important; margin-top: 6px; }
+  .profile-intelligence { font-size: 22px !important; line-height: 1.32 !important; margin-top: 14px !important; }
+  .availability-pill { font-size: 16px; line-height: 1.5; padding: 2px 9px 2px 3px; border-radius: 6px; }
+  .availability-dot { width: 16px; height: 16px; }
+  .resume-pill-btn { font-size: 15px; padding: 6px 16px; }
+
+  .hero-heading-block .script-heading { font-size: 84px; letter-spacing: -5px; }
+  .mega-heading.kinetic-neel { font-size: clamp(180px, 14.5vw, 250px); line-height: .86; letter-spacing: -8px; }
+  .hero-meta-row { gap: 60px; margin-top: 22px; align-items: flex-start; }
+  .hero-intro { width: 440px; font-size: 18px; line-height: 1.6; }
+  .hero-side-meta { width: 240px; }
+  .hero-side-meta p { font-size: 19px; line-height: 1.5; }
+  .hero-summary { width: 240px; font-size: 17px; line-height: 1.6; margin-top: 30px; }
+}
+
+/* laptops between tablet and desktop: a step up from the original */
+@media (min-width: 769px) and (max-width: 1199.98px) {
+  .profile-card { padding: 30px !important; }
+  .avatar-cut { height: 96px; }
+  .avatar-circle, .avatar-main { width: 96px; height: 96px; border-radius: 48px; }
+  .profile-name { font-size: 26px !important; line-height: 1.2 !important; }
+  .profile-role { font-size: 14px !important; line-height: 1.4 !important; }
+  .profile-intelligence { font-size: 17px !important; }
+  .availability-pill { font-size: 14px; line-height: 1.5; }
+  .resume-pill-btn { font-size: 13px; padding: 4px 13px; }
+  .hero-intro { font-size: 15px; line-height: 1.55; }
+  .hero-side-meta p, .hero-summary { font-size: 15px; line-height: 1.55; }
+}

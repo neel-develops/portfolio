@@ -2,6 +2,11 @@ import type { Metadata, Viewport } from "next";
 
 import "@/app/globals.css";
 import "@/app/site.css";
+import "@/app/v2.css";
+import "@/app/v2-contact.css";
+import "@/app/v2-about.css";
+import "@/app/v2-pod.css";
+import "@/app/v2-hero.css";
 import { LenisProvider } from "@/components/lenis-provider";
 import { SiteShell } from "@/components/site/shell";
 import { JsonLd } from "@/components/json-ld";
