@@ -224,8 +224,6 @@ const LINKS = [
 
 function SiteNav({ onConnect, onMenu }: { onConnect: () => void; onMenu: () => void }) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [mac, setMac] = useState(false);
-  useEffect(() => { setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)); }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem("theme");
@@ -252,7 +250,6 @@ function SiteNav({ onConnect, onMenu }: { onConnect: () => void; onMenu: () => v
         <button className="ns-menu-pill" onClick={onMenu} aria-label="Open menu">
           <span className="ns-menu-grid" aria-hidden="true"><i /><i /><i /><i /></span>
           Menu
-          <kbd className="ns-menu-kbd">{mac ? "⌘K" : "Ctrl K"}</kbd>
         </button>
         <button
           className="theme-toggle-btn"

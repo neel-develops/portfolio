@@ -288,3 +288,7 @@
 
 /* status dots stay steady (no blinking) */
 .connect-pulse { animation: none !important; opacity: 1 !important; }
+
+/* nav "Lets Connect" dot: a still status light, never pulses or glows */
+.top-nav .nav-connect-btn .connect-pulse,
+.dark-theme .top-nav .nav-connect-btn .connect-pulse { animation: none !important; opacity: 1 !important; transform: none !important; box-shadow: none !important; }
