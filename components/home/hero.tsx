@@ -111,7 +111,7 @@ export function Hero() {
           </motion.p>
 
           <motion.div className="hx-ctas" {...rise(0.42)}>
-            <Link href="/contact" className="hx-btn hx-btn-dark hx-btn-lg hx-btn-glow">Hire me as a freelancer <span>→</span></Link>
+            <Link href="/contact" className="hx-btn hx-btn-dark hx-btn-lg">Hire me as a freelancer <span>→</span></Link>
             <Link href="/work" className="hx-btn hx-btn-lg">See my work <span>↗</span></Link>
           </motion.div>
 

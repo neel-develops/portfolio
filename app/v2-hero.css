@@ -80,37 +80,44 @@
 }
 .dark-theme .hx-sticker { color: #fff !important; }
 
-/* ---------------------------------------------------------------- name: gradient fill + blurred aura */
+/* ---------------------------------------------------------------- name: red grain gradient + soft aura */
+.hx {
+  --hx-red: linear-gradient(125deg, #5e0d10 0%, #a8120f 18%, #e3100b 40%, #ff160c 62%, #ff3417 80%, #ff5424 100%);
+  --hx-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 .hx-name-wrap { position: relative; isolation: isolate; }
 .hx-l {
-  background: linear-gradient(100deg, var(--pitch) 0%, #3a2a35 22%, var(--accent) 44%, #ff7a59 58%, #a855f7 76%, var(--pitch) 100%);
-  background-size: 400% 100%;
-  background-position: calc(var(--i) * 12%) 50%;
+  background-image: var(--hx-grain), var(--hx-red);
+  background-size: 160px 160px, 220% 140%;
+  background-position: 0 0, calc(var(--i) * 18%) 40%;
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: transparent;
-  animation: hx-flow 9s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -.6s);
+  animation: hx-flow 10s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -.8s);
   padding-right: .02em;
 }
-@keyframes hx-flow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes hx-flow { from { background-position: 0 0, 0% 30%; } to { background-position: 0 0, 100% 70%; } }
 .hx-aura {
   position: absolute; left: -.04em; top: 0; z-index: -1; pointer-events: none; user-select: none;
   font-family: var(--serif); font-size: clamp(104px, 13vw, 184px); line-height: .9; letter-spacing: -.035em;
-  background: linear-gradient(90deg, var(--accent), #ff7a59 40%, #a855f7 75%, #3b82f6);
+  background-image: var(--hx-red); background-size: 100% 100%;
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
-  filter: blur(34px) saturate(140%); opacity: .55;
-  animation: hx-aura 7s ease-in-out infinite alternate;
+  filter: blur(36px); opacity: .35;
+  animation: hx-aura 8s ease-in-out infinite alternate;
 }
-@keyframes hx-aura { from { transform: translate(-2%, 6%) scale(1.02); opacity: .4; } to { transform: translate(4%, -2%) scale(1.1); opacity: .62; } }
-.dark-theme .hx-l { background-image: linear-gradient(100deg, #f5f5f5 0%, #ffd9de 22%, var(--accent) 44%, #ff8a6b 58%, #c084fc 76%, #f5f5f5 100%); }
-.dark-theme .hx-aura { opacity: .7; }
+@keyframes hx-aura { from { transform: translate(-2%, 5%) scale(1.02); opacity: .28; } to { transform: translate(3%, -2%) scale(1.08); opacity: .42; } }
+.dark-theme .hx { --hx-red: linear-gradient(125deg, #8f1a1d 0%, #c3110f 28%, #f01a12 52%, #ff3b1f 74%, #ff6a3d 100%); }
+.dark-theme .hx-aura { opacity: .5; }
+
+/* the full stop stays flat and crisp: no glow, no gradient */
+.hx-dot { color: #e0110c; text-shadow: none; filter: none; }
+.dark-theme .hx-dot { color: #ff2a12 !important; }
 
 .hx-line { font-size: clamp(30px, 3vw, 42px); line-height: 1.1; max-width: 20ch; margin-top: 18px; }
-.hx-line em { background: linear-gradient(90deg, var(--accent), #ff7a59 50%, #a855f7); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: .06em; }
+.hx-line em { background-image: var(--hx-red); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: .06em; }
 
-.hx-btn-glow { position: relative; isolation: isolate; }
-.hx-btn-glow::before { content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #ff7a59, #a855f7, var(--accent)); background-size: 300% 100%; filter: blur(10px); opacity: .45; animation: hx-flow 5s linear infinite alternate; transition: opacity .3s; }
-.hx-btn-glow:hover::before { opacity: .8; }
+/* green status dot: steady, no halo */
+.hx-live { box-shadow: none; }
 
 @media (max-width: 560px) { .hx-aura { font-size: 112px; } .hx-line { font-size: 30px; } }
-@media (prefers-reduced-motion: reduce) { .hx-l, .hx-aura, .hx-btn-glow::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hx-l, .hx-aura { animation: none; } }
